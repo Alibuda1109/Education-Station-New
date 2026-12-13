@@ -15,6 +15,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
+        // Tailwind 深色模式與字體設定
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -25,7 +26,7 @@
                     },
                     animation: {
                         'blob': 'blob 10s infinite',
-                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
                     },
                     keyframes: {
                         blob: {
@@ -35,7 +36,7 @@
                             '100%': { transform: 'translate(0px, 0px) scale(1)' },
                         },
                         fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
                             '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
@@ -45,23 +46,25 @@
     </script>
 
     <style>
-        /* 自訂捲軸與玻璃擬態輔助樣式 */
+        /* 全域字體與防橫向捲動設定 */
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
             overflow-x: hidden;
         }
 
+        /* 辰宇落雁體搭配繁中備援字體 */
         .font-artistic {
             font-family: 'ChenYuluoyan-Thin-Monospaced', 'Noto Sans TC', sans-serif;
             letter-spacing: 0.04em;
         }
 
+        /* 玻璃擬態毛玻璃效果 */
         .glass-panel {
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* 隱藏水平捲軸但保留滑動功能 */
+        /* 隱藏水平捲軸但保留滑動體驗 */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -70,9 +73,9 @@
             scrollbar-width: none;
         }
 
-        /* 卡片懸停微光效果 */
+        /* 卡片懸停上浮與光影過渡 */
         .project-card {
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .project-card:hover {
             transform: translateY(-6px);
@@ -89,54 +92,64 @@
     </div>
 
     <!-- 頂部控制導航列 -->
-    <nav class="sticky top-0 z-30 glass-panel bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/70 dark:border-slate-800/70">
+    <nav class="sticky top-0 z-30 glass-panel bg-white/75 dark:bg-slate-900/75 border-b border-slate-200/70 dark:border-slate-800/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <!-- 左側品牌標誌 -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
                     <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                 </div>
-                <span class="font-artistic font-bold text-xl sm:text-2xl tracking-wide hidden sm:inline bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-purple-300 bg-clip-text text-transparent">Alibuda School學習專區</span>
+                <span id="navBrandTitle" class="font-artistic font-bold text-xl sm:text-2xl tracking-wide truncate bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-purple-300 bg-clip-text text-transparent">
+                    Alibuda School學習專區
+                </span>
             </div>
 
             <!-- 右側功能按鈕群 -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- 管理者專屬工具群 (預設隱藏，僅在已設定 GitHub Token 或開啟管理者模式時顯示) -->
-                <div id="adminControlsGroup" class="hidden items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- 管理者專屬工具群 (預設隱藏，僅在已驗證 GitHub 管理者或開啟管理模式時顯示) -->
+                <div id="adminControlsGroup" class="hidden items-center gap-1.5 sm:gap-2">
+                    <!-- 編輯專區簡介按鈕 -->
+                    <button type="button" onclick="openProfileModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 shadow-sm">
+                        <i data-lucide="file-edit" class="w-4 h-4"></i>
+                        <span class="hidden lg:inline">編輯專區簡介</span>
+                    </button>
+
                     <!-- 管理模式切換開關 -->
-                    <button id="toggleManageBtn" onclick="toggleManageMode()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm">
+                    <button type="button" id="toggleManageBtn" onclick="toggleManageMode()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm">
                         <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-500"></i>
-                        <span id="manageBtnText" class="hidden md:inline">管理卡片</span>
+                        <span id="manageBtnText" class="hidden md:inline">管理模式</span>
                     </button>
 
                     <!-- 新增網站按鈕 -->
-                    <button onclick="openSiteModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-md shadow-indigo-600/25">
+                    <button type="button" onclick="openSiteModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-md shadow-indigo-600/25">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">新增網站</span>
                     </button>
 
                     <!-- 一鍵同步更新至 GitHub 按鈕 -->
-                    <button id="pushToGithubBtn" onclick="syncToGitHub()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 transition-all shadow-md shadow-emerald-600/25">
+                    <button type="button" id="pushToGithubBtn" onclick="syncToGitHub()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 transition-all shadow-md shadow-emerald-600/25">
                         <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-                        <span>同步更新至 GitHub</span>
+                        <span class="hidden sm:inline">同步更新至 GitHub</span>
+                        <span class="sm:hidden">同步</span>
                         <span id="unsavedDot" class="hidden w-2 h-2 rounded-full bg-amber-300 animate-ping" title="有尚未同步至 GitHub 的變更"></span>
                     </button>
 
                     <!-- 匯出獨立 HTML 備用按鈕 -->
-                    <button onclick="exportStandaloneHTML()" title="備用下載：匯出包含目前資料的單一 HTML 檔案" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
-                        <i data-lucide="download" class="w-4 h-4"></i>
+                    <button type="button" onclick="exportStandaloneHTML()" title="匯出 HTML：下載包含最新資料的獨立網頁檔" class="flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i data-lucide="download" class="w-4 h-4 text-sky-500"></i>
+                        <span class="hidden xl:inline">匯出 HTML</span>
                     </button>
                 </div>
 
-                <!-- GitHub 同步設定 / 管理者登入入口按鈕 (所有訪客皆可見，但點擊需輸入 Token) -->
-                <button id="githubConfigBtn" onclick="openGithubModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm">
+                <!-- 管理者同步設定入口按鈕 -->
+                <button type="button" id="githubConfigBtn" onclick="openGithubModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm">
                     <i data-lucide="github" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
-                    <span id="githubBtnLabel">GitHub 同步</span>
+                    <span id="githubBtnLabel">管理者同步</span>
                     <span id="githubStatusIndicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
                 </button>
 
                 <!-- 深色/淺色模式切換 -->
-                <button onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                <button type="button" onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
                 </button>
@@ -150,36 +163,39 @@
         <!-- 管理模式提示橫幅 (預設隱藏) -->
         <div id="manageBanner" class="hidden mb-6 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
             <div class="flex items-center gap-3">
-                <div class="p-2 rounded-xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                <div class="p-2 rounded-xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0">
                     <i data-lucide="wrench" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="font-semibold text-sm text-indigo-900 dark:text-indigo-200">管理者編輯模式已開啟</h3>
-                    <p class="text-xs text-indigo-700/80 dark:text-indigo-300/80">修改完成後，請點擊右上角綠色的「同步更新至 GitHub」按鈕，即可讓所有訪客裝置即時看到最新內容。</p>
+                    <h3 class="font-semibold text-sm text-indigo-900 dark:text-indigo-200">管理模式已開啟</h3>
+                    <p class="text-xs text-indigo-700/80 dark:text-indigo-300/80">可調整網站卡片順序、編輯或刪除卡片，也可隨時編輯專區簡介；完成後請點擊「同步更新至 GitHub」或「匯出 HTML」。</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 self-end sm:self-auto">
-                <button onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 border border-rose-500/20 transition-colors">
-                    重設本機暫存
+            <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <button type="button" onclick="openProfileModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/30 transition-colors">
+                    編輯專區簡介
                 </button>
-                <button onclick="toggleManageMode()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
+                <button type="button" onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 border border-rose-500/20 transition-colors">
+                    重設本機資料
+                </button>
+                <button type="button" onclick="toggleManageMode()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
                     完成編輯
                 </button>
             </div>
         </div>
 
-        <!-- 1. 頂部個人簡介區塊 -->
+        <!-- 1. 頂部專區簡介區塊 -->
         <section class="mb-10">
             <div class="glass-panel bg-white/80 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/40 dark:shadow-none relative group">
-                <!-- 編輯個人資料按鈕 (僅管理者可見) -->
-                <button id="editProfileBtn" onclick="openProfileModal()" class="hidden absolute top-5 right-5 items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-slate-700/80 transition-all">
+                <!-- 編輯專區簡介按鈕 (管理者或管理模式可見) -->
+                <button type="button" id="editProfileBtn" onclick="openProfileModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition-all sm:absolute sm:top-6 sm:right-6 mb-4 sm:mb-0">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     <span>編輯專區簡介</span>
                 </button>
 
                 <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-                    <!-- 頭像 -->
-                    <div id="profileAvatarWrapper" class="relative shrink-0">
+                    <!-- 專區頭像 / Logo -->
+                    <div id="profileAvatarWrapper" onclick="handleDirectProfileEditTrigger()" class="relative shrink-0 cursor-pointer">
                         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden ring-4 ring-indigo-500/20 shadow-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
                             <img id="profileAvatarImg" src="https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AlibudaSchool&backgroundColor=6366f1" alt="學習專區標誌" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('profileAvatarFallback').style.display='flex';">
                             <span id="profileAvatarFallback" class="hidden text-4xl font-bold text-white">學</span>
@@ -189,17 +205,17 @@
                         </div>
                     </div>
 
-                    <!-- 文字資訊 -->
-                    <div class="flex-1 pt-1">
+                    <!-- 文字資訊 (管理者或管理模式下點擊主標題、副標題或簡介皆可開啟編輯視窗) -->
+                    <div class="flex-1 pt-1 min-w-0">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
-                            <h1 id="profileName" class="font-artistic text-3xl sm:text-4xl font-bold tracking-wide text-slate-900 dark:text-white">
+                            <h1 id="profileName" onclick="handleDirectProfileEditTrigger()" title="點擊可編輯專區主標題" class="font-artistic text-3xl sm:text-4xl font-bold tracking-wide text-slate-900 dark:text-white rounded-xl transition-colors">
                                 Alibuda School學習專區
                             </h1>
-                            <span id="profileBadge" class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 w-fit mx-auto sm:mx-0">
+                            <span id="profileBadge" onclick="handleDirectProfileEditTrigger()" title="點擊可編輯副標題" class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 w-fit mx-auto sm:mx-0 rounded-xl transition-colors">
                                 數位互動學習中心
                             </span>
                         </div>
-                        <p id="profileBio" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-4">
+                        <p id="profileBio" onclick="handleDirectProfileEditTrigger()" title="點擊可編輯專區簡介" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-4 rounded-xl transition-colors">
                             歡迎來到 Alibuda School學習專區！這裡彙整了所有線上課程平台、互動練習題庫、實用教學工具與精選學習資源。點擊任一張網站卡片即可直接進入學習！
                         </p>
 
@@ -230,7 +246,7 @@
             <div class="relative w-full md:w-80 shrink-0">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="搜尋網站名稱、簡介或技術標籤..." class="w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-400">
-                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                     <i data-lucide="x-circle" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -249,7 +265,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-1">找不到符合條件的網站</h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">試試看切換其他分類、清除搜尋關鍵字，或是新增一個網站作品！</p>
-                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
                     顯示全部網站
                 </button>
             </div>
@@ -272,7 +288,7 @@
                     <i data-lucide="globe" class="w-5 h-5 text-indigo-500"></i>
                     <span>新增網站作品</span>
                 </h2>
-                <button onclick="closeSiteModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <button type="button" onclick="closeSiteModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -355,7 +371,7 @@
                         </label>
                         <input type="text" id="siteImage" oninput="handleSiteImageUrlInput(this.value)" placeholder="或貼上圖片網址 (https://...)" class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
-                    <p class="text-[11px] text-slate-400">上傳的圖片會自動最佳化壓縮，確保流暢儲存與匯出。</p>
+                    <p class="text-[11px] text-slate-400">上傳的圖片會自動縮放與壓縮為輕量格式，避免檔案過大影響效能或 GitHub 推送。</p>
                 </div>
 
                 <!-- 簡短介紹 -->
@@ -384,24 +400,24 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 彈出視窗 2：編輯個人簡介 Modal -->
+    <!-- 彈出視窗 2：編輯專區簡介 Modal -->
     <!-- ========================================== -->
     <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7">
             <div class="flex items-center justify-between mb-5">
                 <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <i data-lucide="school" class="w-5 h-5 text-indigo-500"></i>
-                    <span>編輯專區資訊</span>
+                    <span>編輯專區簡介</span>
                 </h2>
-                <button onclick="closeProfileModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <button type="button" onclick="closeProfileModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <form onsubmit="saveProfile(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">專區名稱 *</label>
-                    <input type="text" id="editProfileName" required class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">專區主標題 *</label>
+                    <input type="text" id="editProfileName" required placeholder="Alibuda School學習專區" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div>
@@ -410,23 +426,23 @@
                 </div>
 
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">專區 Logo / 頭像 (支援上傳或網址)</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">專區 Logo / 頭像 (支援本機上傳或網址)</label>
                     <div class="flex items-center gap-3">
-                        <img id="editAvatarPreview" src="" alt="頭像預覽" class="w-12 h-12 rounded-2xl object-cover bg-slate-200 dark:bg-slate-700 shrink-0 border border-slate-300 dark:border-slate-600">
+                        <img id="editAvatarPreview" src="" alt="頭像預覽" class="w-12 h-12 rounded-2xl object-cover bg-slate-200 dark:bg-slate-700 shrink-0 border border-slate-300 dark:border-slate-600" onerror="this.style.opacity='0.35';">
                         <div class="flex-1 flex flex-col gap-2">
                             <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-colors w-fit">
                                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                                 <span>上傳 Logo 圖檔</span>
                                 <input type="file" id="editAvatarFile" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden">
                             </label>
-                            <input type="text" id="editProfileAvatar" oninput="document.getElementById('editAvatarPreview').src=this.value" placeholder="或貼上圖片網址 (https://...)" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input type="text" id="editProfileAvatar" oninput="handleAvatarUrlInput(this.value)" placeholder="或貼上圖片網址 (https://...)" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">專區簡介 *</label>
-                    <textarea id="editProfileBio" rows="3" required class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">專區簡介內容 *</label>
+                    <textarea id="editProfileBio" rows="3" required placeholder="介紹這個學習專區的特色與收錄內容..." class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
 
                 <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
@@ -434,7 +450,7 @@
                         取消
                     </button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/25 transition-all">
-                        更新資料
+                        儲存專區簡介
                     </button>
                 </div>
             </form>
@@ -442,16 +458,16 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 彈出視窗 4：GitHub 雲端同步設定 Modal -->
+    <!-- 彈出視窗 3：GitHub 雲端同步設定 Modal -->
     <!-- ========================================== -->
     <div id="githubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <i data-lucide="github" class="w-5 h-5 text-indigo-500"></i>
-                    <span>GitHub 雲端同步發布設定</span>
+                    <span>管理者同步設定 (GitHub REST API)</span>
                 </h2>
-                <button onclick="closeGithubModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <button type="button" onclick="closeGithubModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -459,18 +475,18 @@
             <div class="p-3.5 mb-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-800 dark:text-indigo-200 leading-relaxed space-y-1">
                 <p class="font-semibold flex items-center gap-1.5">
                     <i data-lucide="shield-check" class="w-4 h-4 text-indigo-500"></i>
-                    <span>安全機制說明：</span>
+                    <span>權限隔離與安全性說明：</span>
                 </p>
-                <p>您的 Personal Access Token <strong>只會儲存在您目前瀏覽器的 localStorage 中</strong>，一鍵發布時系統會自動過濾敏感資訊，絕不會將 Token 寫入公開的 GitHub 原始碼中。</p>
+                <p>您的 Personal Access Token <strong>僅儲存在目前瀏覽器的 localStorage</strong>，不會寫入匯出或同步發布的公開 HTML 檔案中；一般訪客只會看到乾淨的學習專區展示介面。</p>
             </div>
 
             <form onsubmit="saveGithubConfig(event)" class="space-y-4">
                 <!-- GitHub Token -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub Personal Access Token *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Personal Access Token *</label>
                         <a href="https://github.com/settings/tokens/new?scopes=repo&description=AlibudaSchoolSync" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
-                            <span>取得 Token (需勾選 repo 權限)</span>
+                            <span>前往建立 Token (勾選 repo)</span>
                             <i data-lucide="external-link" class="w-3 h-3"></i>
                         </a>
                     </div>
@@ -482,26 +498,26 @@
                     </div>
                 </div>
 
-                <!-- 帳號與 Repository 名稱 -->
+                <!-- Owner 與 Repo 名稱 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">GitHub 帳號名稱 *</label>
-                        <input type="text" id="ghOwner" required placeholder="alibuda1109" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">GitHub Owner (帳號) *</label>
+                        <input type="text" id="ghOwner" required placeholder="例如：alibuda1109" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Repository 倉庫名稱 *</label>
-                        <input type="text" id="ghRepo" required placeholder="alibuda1109.github.io" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Repo 名稱 (倉庫) *</label>
+                        <input type="text" id="ghRepo" required placeholder="例如：alibuda1109.github.io" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                 </div>
 
-                <!-- 分支與檔案路徑 -->
+                <!-- Branch 與 File Path -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">分支名稱 (Branch) *</label>
                         <input type="text" id="ghBranch" required value="main" placeholder="main" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">檔案路徑 *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">File Path (檔案路徑) *</label>
                         <input type="text" id="ghPath" required value="index.html" placeholder="index.html" class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                 </div>
@@ -509,14 +525,14 @@
                 <!-- 連線測試結果狀態區 -->
                 <div id="ghTestResult" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
 
-                <!-- 測試連線與拉取遠端版本按鈕 -->
+                <!-- 驗證連線與登出按鈕 -->
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                     <button type="button" id="testGhBtn" onclick="testGithubConnection()" class="flex-1 flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
                         <i data-lucide="wifi" class="w-4 h-4 text-indigo-500"></i>
-                        <span>測試連線並取得線上版本狀態</span>
+                        <span>驗證 GitHub 連線</span>
                     </button>
                     <button type="button" id="logoutGhBtn" onclick="logoutGithubAdmin()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 border border-rose-500/20 transition-colors">
-                        登出管理者
+                        清除 Token
                     </button>
                 </div>
 
@@ -526,7 +542,7 @@
                         取消
                     </button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/25 transition-all">
-                        儲存設定並啟用管理者模式
+                        儲存並啟用管理者工具
                     </button>
                 </div>
             </form>
@@ -534,34 +550,34 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 彈出視窗 3：確認刪除 / 重設確認框 (取代 confirm) -->
+    <!-- 彈出視窗 4：確認操作 Modal -->
     <!-- ========================================== -->
     <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm shadow-2xl p-6 text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-4">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">確定要刪除嗎？</h3>
+            <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">確定要執行嗎？</h3>
             <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400 mb-6">此動作無法復原。</p>
             <div class="flex items-center justify-center gap-3">
-                <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                     取消
                 </button>
-                <button id="confirmActionBtn" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-500 shadow-lg shadow-rose-600/25 transition-colors">
+                <button type="button" id="confirmActionBtn" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-500 shadow-lg shadow-rose-600/25 transition-colors">
                     確定執行
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast 提示訊息框 (取代 alert) -->
+    <!-- Toast 提示訊息容器 -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ========================================== -->
-    <!-- 核心邏輯與預設資料區 -->
+    <!-- 內嵌公開資料區塊 (同步/匯出時會自動寫入最新 JSON) -->
     <!-- ========================================== -->
     <script id="portfolio-data-script">
-        // 預設專區資料 (當匯出 HTML 時，此區塊會被自動替換為最新資料)
+        // 專區預設簡介資料
         const DEFAULT_PROFILE = {
             name: "Alibuda School學習專區",
             badge: "數位互動學習中心",
@@ -618,8 +634,11 @@
         ];
     </script>
 
+    <!-- ========================================== -->
+    <!-- 核心應用程式邏輯 -->
+    <!-- ========================================== -->
     <script>
-        // 漸層色票選項
+        // 封面漸層色票預設清單
         const GRADIENT_PRESETS = [
             "from-indigo-500 via-purple-500 to-pink-500",
             "from-rose-500 via-orange-500 to-amber-500",
@@ -653,29 +672,35 @@
             }
         };
 
+        // localStorage 儲存鍵名
         const STORAGE_KEY_PROFILE = "alibuda_school_profile_v1";
         const STORAGE_KEY_SITES = "alibuda_school_sites_v1";
         const STORAGE_KEY_THEME = "alibuda_school_theme_v1";
         const STORAGE_KEY_GITHUB = "alibuda_school_github_config_v1";
 
-        // 初始化應用程式
+        // 初始化應用
         document.addEventListener("DOMContentLoaded", () => {
-            document.getElementById("currentYear").textContent = new Date().getFullYear();
-            initTheme();
-            loadDataFromStorage();
-            updateAdminUIState();
-            renderGradientPicker();
-            renderAll();
-            lucide.createIcons();
+            try {
+                document.getElementById("currentYear").textContent = new Date().getFullYear();
+                initTheme();
+                loadDataFromStorage();
+                updateAdminUIState();
+                renderGradientPicker();
+                renderAll();
+                lucide.createIcons();
+            } catch (err) {
+                console.error("初始化失敗:", err);
+                showToast("應用程式初始化時發生錯誤", "error");
+            }
         });
 
         // ==========================================
-        // 圖片壓縮處理工具 (Canvas 縮放與轉檔，自動轉為高壓縮率 WebP/JPEG)
+        // 圖片自動縮放與壓縮工具 (HTML5 Canvas)
         // ==========================================
         function compressImageFile(file, maxWidth = 800, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 if (!file || !file.type.startsWith("image/")) {
-                    reject(new Error("請選擇有效的圖片檔案"));
+                    reject(new Error("請選擇有效的圖片檔案（PNG、JPG、WebP 等）"));
                     return;
                 }
                 const reader = new FileReader();
@@ -685,6 +710,7 @@
                         let width = img.width;
                         let height = img.height;
 
+                        // 等比例縮放至指定最大寬度
                         if (width > maxWidth) {
                             height = Math.round((height * maxWidth) / width);
                             width = maxWidth;
@@ -696,7 +722,7 @@
                         const ctx = canvas.getContext("2d");
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        // 優先轉為體積更小的 WebP 格式 (支援透明背景且極度節省 GitHub 檔案空間)
+                        // 優先轉為輕量 WebP Data URL，若瀏覽器不支援則退回 JPEG/PNG
                         let compressedDataUrl = canvas.toDataURL("image/webp", quality);
                         if (!compressedDataUrl.startsWith("data:image/webp")) {
                             const fallbackType = file.type === "image/png" ? "image/png" : "image/jpeg";
@@ -704,39 +730,47 @@
                         }
                         resolve(compressedDataUrl);
                     };
-                    img.onerror = () => reject(new Error("圖片載入失敗"));
+                    img.onerror = () => reject(new Error("圖片載入失敗，請嘗試其他圖片檔案"));
                     img.src = e.target.result;
                 };
-                reader.onerror = () => reject(new Error("讀取檔案失敗"));
+                reader.onerror = () => reject(new Error("讀取本機圖片檔案失敗"));
                 reader.readAsDataURL(file);
             });
         }
 
         // ==========================================
-        // 資料讀取與儲存 (LocalStorage)
+        // 資料讀取、儲存與管理者權限隔離
         // ==========================================
+        function isAdminAuthenticated() {
+            return Boolean(appState.github && appState.github.token && appState.github.owner && appState.github.repo);
+        }
+
+        function canEditContent() {
+            return isAdminAuthenticated() || appState.isManageMode;
+        }
+
         function loadDataFromStorage() {
             try {
-                // 讀取 GitHub 管理者設定 (僅存在本地瀏覽器)
+                // 讀取 GitHub 管理者設定 (僅存於本機瀏覽器)
                 const savedGithub = localStorage.getItem(STORAGE_KEY_GITHUB);
                 if (savedGithub) {
                     appState.github = { ...appState.github, ...JSON.parse(savedGithub) };
                 }
 
-                // 僅當目前瀏覽器為已驗證管理者時，才載入本機尚未同步的草稿資料；
-                // 一般訪客一律讀取已發布於 HTML 原始碼中的最新公開資料 (DEFAULT_PROFILE / DEFAULT_SITES)
+                // 若已登入管理者或先前有本機編輯紀錄，則載入 localStorage 資料；一般訪客則顯示內嵌發布資料
+                const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
+                const savedSites = localStorage.getItem(STORAGE_KEY_SITES);
                 if (isAdminAuthenticated()) {
-                    const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
-                    const savedSites = localStorage.getItem(STORAGE_KEY_SITES);
-                    if (savedProfile) {
-                        appState.profile = JSON.parse(savedProfile);
-                    }
-                    if (savedSites) {
-                        appState.sites = JSON.parse(savedSites);
-                    }
+                    if (savedProfile) appState.profile = { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) };
+                    if (savedSites) appState.sites = JSON.parse(savedSites);
+                } else {
+                    appState.profile = { ...DEFAULT_PROFILE };
+                    appState.sites = [...DEFAULT_SITES];
                 }
             } catch (error) {
-                console.error("讀取本地資料失敗:", error);
+                console.error("讀取 localStorage 失敗:", error);
+                appState.profile = { ...DEFAULT_PROFILE };
+                appState.sites = [...DEFAULT_SITES];
             }
         }
 
@@ -744,50 +778,61 @@
             try {
                 localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(appState.profile));
                 localStorage.setItem(STORAGE_KEY_SITES, JSON.stringify(appState.sites));
-                if (markUnsaved) {
+                if (markUnsaved && isAdminAuthenticated()) {
                     appState.hasUnsavedChanges = true;
-                    updateUnsavedIndicator();
                 }
+                updateUnsavedIndicator();
                 return true;
             } catch (error) {
-                console.error("儲存本地資料失敗:", error);
-                showToast("儲存失敗：圖片檔案總容量可能超過瀏覽器限制，建議移除部分舊圖或改用圖片網址", "error");
+                console.error("儲存至 localStorage 失敗:", error);
+                showToast("儲存失敗：圖片總容量可能超出瀏覽器限制，請改用較小圖片或圖片網址", "error");
                 return false;
             }
         }
 
-        // 判斷目前瀏覽器是否已設定 GitHub Token 具備管理者權限
-        function isAdminAuthenticated() {
-            return Boolean(appState.github && appState.github.token && appState.github.owner && appState.github.repo);
-        }
-
-        // 更新管理者與訪客介面顯示狀態
         function updateAdminUIState() {
             const isAdmin = isAdminAuthenticated();
+            const showTools = canEditContent();
             const adminGroup = document.getElementById("adminControlsGroup");
             const editProfileBtn = document.getElementById("editProfileBtn");
             const statusIndicator = document.getElementById("githubStatusIndicator");
             const githubBtnLabel = document.getElementById("githubBtnLabel");
 
-            if (isAdmin) {
+            if (showTools) {
                 adminGroup.classList.remove("hidden");
                 adminGroup.classList.add("flex");
                 editProfileBtn.classList.remove("hidden");
-                editProfileBtn.classList.add("flex");
-                statusIndicator.classList.remove("bg-slate-400");
-                statusIndicator.classList.add("bg-emerald-500");
-                githubBtnLabel.textContent = "已連線";
+                editProfileBtn.classList.add("inline-flex");
             } else {
                 adminGroup.classList.add("hidden");
                 adminGroup.classList.remove("flex");
                 editProfileBtn.classList.add("hidden");
-                editProfileBtn.classList.remove("flex");
+                editProfileBtn.classList.remove("inline-flex");
+                document.getElementById("manageBanner").classList.add("hidden");
+            }
+
+            if (isAdmin) {
+                statusIndicator.classList.remove("bg-slate-400");
+                statusIndicator.classList.add("bg-emerald-500");
+                githubBtnLabel.textContent = "已連線";
+            } else {
                 statusIndicator.classList.add("bg-slate-400");
                 statusIndicator.classList.remove("bg-emerald-500");
                 githubBtnLabel.textContent = "管理者同步";
-                appState.isManageMode = false;
-                document.getElementById("manageBanner").classList.add("hidden");
             }
+
+            // 提示可點擊編輯的視覺樣式
+            const editableEls = ["profileAvatarWrapper", "profileName", "profileBadge", "profileBio"];
+            editableEls.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (showTools) {
+                    el.classList.add("hover:bg-indigo-500/10", "px-2", "-mx-2", "py-0.5");
+                } else {
+                    el.classList.remove("hover:bg-indigo-500/10", "px-2", "-mx-2", "py-0.5");
+                }
+            });
+
             updateUnsavedIndicator();
         }
 
@@ -801,28 +846,20 @@
             }
         }
 
-        function saveDataToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(appState.profile));
-                localStorage.setItem(STORAGE_KEY_SITES, JSON.stringify(appState.sites));
-                return true;
-            } catch (error) {
-                console.error("儲存本地資料失敗:", error);
-                showToast("儲存失敗：圖片檔案總容量可能超過瀏覽器限制，建議移除部分舊圖或改用圖片網址", "error");
-                return false;
-            }
-        }
-
         // ==========================================
-        // 主題切換 (深色/淺色)
+        // 主題切換 (深色 / 淺色)
         // ==========================================
         function initTheme() {
-            const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-            const htmlEl = document.documentElement;
-            if (savedTheme === "light") {
-                htmlEl.classList.remove("dark");
-            } else {
-                htmlEl.classList.add("dark");
+            try {
+                const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+                const htmlEl = document.documentElement;
+                if (savedTheme === "light") {
+                    htmlEl.classList.remove("dark");
+                } else {
+                    htmlEl.classList.add("dark");
+                }
+            } catch (e) {
+                document.documentElement.classList.add("dark");
             }
         }
 
@@ -830,7 +867,11 @@
             const htmlEl = document.documentElement;
             htmlEl.classList.toggle("dark");
             const isDark = htmlEl.classList.contains("dark");
-            localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light");
+            try {
+                localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light");
+            } catch (e) {
+                console.warn("無法儲存主題偏好:", e);
+            }
         }
 
         // ==========================================
@@ -843,38 +884,46 @@
             lucide.createIcons();
         }
 
-        // 渲染個人簡介
         function renderProfile() {
             const { name, badge, avatar, bio } = appState.profile;
-            document.getElementById("profileName").textContent = name;
-            document.getElementById("footerName").textContent = name;
-            document.getElementById("profileBadge").textContent = badge || "個人作品集";
-            document.getElementById("profileBio").textContent = bio;
+            const displayName = name || "Alibuda School學習專區";
+            document.getElementById("navBrandTitle").textContent = displayName;
+            document.getElementById("profileName").textContent = displayName;
+            document.getElementById("footerName").textContent = displayName;
+            document.title = `${displayName} | 數位學習資源導航`;
+
+            const badgeEl = document.getElementById("profileBadge");
+            if (badge && badge.trim()) {
+                badgeEl.textContent = badge.trim();
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.textContent = "數位互動學習中心";
+                badgeEl.classList.remove("hidden");
+            }
+
+            document.getElementById("profileBio").textContent = bio || "";
 
             const avatarImg = document.getElementById("profileAvatarImg");
             const avatarFallback = document.getElementById("profileAvatarFallback");
-            if (avatar) {
-                avatarImg.src = avatar;
+            if (avatar && avatar.trim()) {
+                avatarImg.src = avatar.trim();
                 avatarImg.style.display = "block";
                 avatarFallback.style.display = "none";
             } else {
                 avatarImg.style.display = "none";
                 avatarFallback.style.display = "flex";
-                avatarFallback.textContent = name.charAt(0) || "網";
+                avatarFallback.textContent = displayName.charAt(0) || "學";
             }
 
-            // 更新統計數據
             document.getElementById("totalCount").textContent = appState.sites.length;
             const uniqueCategories = new Set(appState.sites.map(s => s.category));
             document.getElementById("categoryCount").textContent = uniqueCategories.size;
         }
 
-        // 渲染分類標籤列
         function renderCategories() {
             const container = document.getElementById("categoryTabs");
             const categories = ["全部", ...new Set(appState.sites.map(site => site.category))];
 
-            // 如果目前選中的分類已被刪除，自動切回「全部」
             if (!categories.includes(appState.activeCategory)) {
                 appState.activeCategory = "全部";
             }
@@ -886,7 +935,7 @@
                     : appState.sites.filter(s => s.category === cat).length;
 
                 return `
-                    <button onclick="selectCategory('${escapeHtml(cat)}')"
+                    <button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
                         class="shrink-0 px-4 py-2 rounded-2xl text-sm font-medium transition-all flex items-center gap-2 ${
                             isActive
                                 ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
@@ -901,12 +950,10 @@
             }).join("");
         }
 
-        // 渲染網站卡片網格
         function renderSitesGrid() {
             const grid = document.getElementById("sitesGrid");
             const emptyState = document.getElementById("emptyState");
 
-            // 篩選資料
             const filteredSites = appState.sites.filter(site => {
                 const matchCategory = appState.activeCategory === "全部" || site.category === appState.activeCategory;
                 const q = appState.searchQuery.toLowerCase().trim();
@@ -927,35 +974,33 @@
 
             emptyState.classList.add("hidden");
 
-            grid.innerHTML = filteredSites.map((site, index) => {
+            grid.innerHTML = filteredSites.map(site => {
                 const tagsHtml = (site.tags || []).map(tag => `
                     <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
                         ${escapeHtml(tag)}
                     </span>
                 `).join("");
 
-                // 封面區域：若有提供圖片網址則顯示圖片，否則顯示精美漸層與大圖示
                 const coverHtml = site.image
                     ? `<img src="${escapeHtml(site.image)}" alt="${escapeHtml(site.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                       <div class="hidden w-full h-full bg-gradient-to-br ${site.gradient || GRADIENT_PRESETS[0]} items-center justify-center text-5xl">${escapeHtml(site.emoji || '🌐')}</div>`
+                       <div class="hidden w-full h-full bg-gradient-to-br ${site.gradient || GRADIENT_PRESETS[0]} items-center justify-center text-5xl">${escapeHtml(site.emoji || '📚')}</div>`
                     : `<div class="w-full h-full bg-gradient-to-br ${site.gradient || GRADIENT_PRESETS[0]} flex items-center justify-center relative overflow-hidden">
                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
-                           <span class="text-5xl sm:text-6xl drop-shadow-md group-hover:scale-110 transition-transform duration-300 select-none">${escapeHtml(site.emoji || '🌐')}</span>
+                           <span class="text-5xl sm:text-6xl drop-shadow-md group-hover:scale-110 transition-transform duration-300 select-none">${escapeHtml(site.emoji || '📚')}</span>
                        </div>`;
 
-                // 管理模式專屬工具列 (僅在管理者已登入且開啟管理模式時顯示)
-                const manageControlsHtml = (isAdminAuthenticated() && appState.isManageMode) ? `
+                const manageControlsHtml = (canEditContent() && appState.isManageMode) ? `
                     <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md p-1.5 rounded-xl border border-white/15 shadow-lg" onclick="event.stopPropagation()">
-                        <button onclick="moveSite('${site.id}', -1)" title="往前移動" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/20 transition-colors">
+                        <button type="button" onclick="moveSite('${site.id}', -1)" title="往前移動" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/20 transition-colors">
                             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                         </button>
-                        <button onclick="moveSite('${site.id}', 1)" title="往後移動" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/20 transition-colors">
+                        <button type="button" onclick="moveSite('${site.id}', 1)" title="往後移動" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/20 transition-colors">
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
-                        <button onclick="openSiteModal('${site.id}')" title="編輯網站" class="p-1.5 rounded-lg text-amber-300 hover:bg-amber-500/20 transition-colors">
+                        <button type="button" onclick="openSiteModal('${site.id}')" title="編輯網站" class="p-1.5 rounded-lg text-amber-300 hover:bg-amber-500/20 transition-colors">
                             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                         </button>
-                        <button onclick="confirmDeleteSite('${site.id}', '${escapeHtml(site.title)}')" title="刪除網站" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/20 transition-colors">
+                        <button type="button" onclick="confirmDeleteSite('${site.id}', '${escapeHtml(site.title)}')" title="刪除網站" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/20 transition-colors">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -968,16 +1013,13 @@
                         ${manageControlsHtml}
 
                         <div>
-                            <!-- 封面預覽區 -->
                             <div class="h-44 w-full relative overflow-hidden bg-slate-200 dark:bg-slate-800">
                                 ${coverHtml}
-                                <!-- 左上角分類標籤 -->
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-xs font-semibold bg-slate-900/65 text-white backdrop-blur-md border border-white/15">
                                     ${escapeHtml(site.category)}
                                 </span>
                             </div>
 
-                            <!-- 卡片內容區 -->
                             <div class="p-5 sm:p-6 pb-3">
                                 <div class="flex items-start justify-between gap-2 mb-2">
                                     <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
@@ -991,7 +1033,6 @@
                             </div>
                         </div>
 
-                        <!-- 卡片底部：技術標籤與前往按鈕 -->
                         <div class="px-5 sm:px-6 pb-5 pt-2 flex flex-col gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 ${tagsHtml}
@@ -999,7 +1040,7 @@
                             <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                                 <span class="text-xs text-slate-400 truncate max-w-[60%]">${escapeHtml(site.url.replace(/^https?:\/\//, ''))}</span>
                                 <span class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:underline">
-                                    <span>前往網站</span>
+                                    <span>進入網站</span>
                                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 </span>
                             </div>
@@ -1010,7 +1051,7 @@
         }
 
         // ==========================================
-        // 互動控制功能
+        // 互動篩選、搜尋與管理模式
         // ==========================================
         function openExternalSite(url) {
             if (!url) return;
@@ -1067,11 +1108,11 @@
                 btnText.textContent = "管理模式";
             }
 
+            updateAdminUIState();
             renderSitesGrid();
             lucide.createIcons();
         }
 
-        // 調整卡片順序
         function moveSite(id, direction) {
             const index = appState.sites.findIndex(s => s.id === id);
             if (index === -1) return;
@@ -1085,6 +1126,97 @@
             saveDataToStorage();
             renderSitesGrid();
             lucide.createIcons();
+        }
+
+        // ==========================================
+        // 專區簡介編輯 Modal 操作 (已修復可正常編輯)
+        // ==========================================
+        function handleDirectProfileEditTrigger() {
+            if (canEditContent()) {
+                openProfileModal();
+            }
+        }
+
+        function openProfileModal() {
+            try {
+                document.getElementById("editProfileName").value = appState.profile.name || "Alibuda School學習專區";
+                document.getElementById("editProfileBadge").value = appState.profile.badge || "";
+                document.getElementById("editProfileAvatar").value = appState.profile.avatar || "";
+                document.getElementById("editProfileBio").value = appState.profile.bio || "";
+                document.getElementById("editAvatarFile").value = "";
+
+                const previewImg = document.getElementById("editAvatarPreview");
+                previewImg.src = appState.profile.avatar || "";
+                previewImg.style.opacity = appState.profile.avatar ? "1" : "0.35";
+
+                const modal = document.getElementById("profileModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                lucide.createIcons();
+            } catch (err) {
+                console.error("開啟專區簡介編輯視窗失敗:", err);
+                showToast("無法開啟專區簡介編輯視窗", "error");
+            }
+        }
+
+        function handleAvatarUrlInput(val) {
+            const previewImg = document.getElementById("editAvatarPreview");
+            previewImg.src = val.trim();
+            previewImg.style.opacity = val.trim() ? "1" : "0.35";
+        }
+
+        async function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                showToast("正在壓縮專區 Logo 圖檔...");
+                const compressedUrl = await compressImageFile(file, 360, 0.85);
+                document.getElementById("editProfileAvatar").value = compressedUrl;
+                const previewImg = document.getElementById("editAvatarPreview");
+                previewImg.src = compressedUrl;
+                previewImg.style.opacity = "1";
+                showToast("專區 Logo 圖檔已更新");
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || "Logo 上傳失敗", "error");
+            }
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById("profileModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            try {
+                const updatedName = document.getElementById("editProfileName").value.trim();
+                const updatedBadge = document.getElementById("editProfileBadge").value.trim();
+                const updatedAvatar = document.getElementById("editProfileAvatar").value.trim();
+                const updatedBio = document.getElementById("editProfileBio").value.trim();
+
+                if (!updatedName || !updatedBio) {
+                    showToast("專區主標題與簡介內容不得為空", "error");
+                    return;
+                }
+
+                appState.profile = {
+                    name: updatedName,
+                    badge: updatedBadge,
+                    avatar: updatedAvatar,
+                    bio: updatedBio
+                };
+
+                saveDataToStorage();
+                closeProfileModal();
+                renderProfile();
+                lucide.createIcons();
+                showToast("專區簡介已更新並儲存");
+            } catch (err) {
+                console.error("儲存專區簡介失敗:", err);
+                showToast("儲存專區簡介時發生錯誤", "error");
+            }
         }
 
         // ==========================================
@@ -1166,14 +1298,14 @@
             if (!file) return;
 
             try {
-                showToast("正在處理並最佳化封面圖片...");
-                const compressedDataUrl = await compressImageFile(file, 800, 0.82);
+                showToast("正在自動縮放與壓縮封面圖片...");
+                const compressedDataUrl = await compressImageFile(file, 800, 0.8);
                 document.getElementById("siteImage").value = compressedDataUrl;
                 updateSiteImagePreview(compressedDataUrl);
-                showToast("封面圖片上傳成功！");
+                showToast("封面圖片已壓縮並完成預覽");
             } catch (err) {
                 console.error(err);
-                showToast(err.message || "圖片上傳失敗", "error");
+                showToast(err.message || "封面圖片上傳失敗", "error");
             }
         }
 
@@ -1195,50 +1327,52 @@
 
         function saveSite(event) {
             event.preventDefault();
-            const id = document.getElementById("siteId").value;
-            const title = document.getElementById("siteTitle").value.trim();
-            let url = document.getElementById("siteUrl").value.trim();
-            if (url && !/^https?:\/\//i.test(url)) {
-                url = "https://" + url;
-            }
-            const category = document.getElementById("siteCategory").value.trim() || "其他";
-            const emoji = document.getElementById("siteEmoji").value.trim() || "🌐";
-            const gradient = document.getElementById("siteGradient").value;
-            const image = document.getElementById("siteImage").value.trim();
-            const description = document.getElementById("siteDesc").value.trim();
-            const tagsRaw = document.getElementById("siteTags").value;
-            const tags = tagsRaw.split(/[,，]/).map(t => t.trim()).filter(Boolean);
+            try {
+                const id = document.getElementById("siteId").value;
+                const title = document.getElementById("siteTitle").value.trim();
+                let url = document.getElementById("siteUrl").value.trim();
+                if (url && !/^https?:\/\//i.test(url)) {
+                    url = "https://" + url;
+                }
+                const category = document.getElementById("siteCategory").value.trim() || "其他";
+                const emoji = document.getElementById("siteEmoji").value.trim() || "📚";
+                const gradient = document.getElementById("siteGradient").value;
+                const image = document.getElementById("siteImage").value.trim();
+                const description = document.getElementById("siteDesc").value.trim();
+                const tagsRaw = document.getElementById("siteTags").value;
+                const tags = tagsRaw.split(/[,，]/).map(t => t.trim()).filter(Boolean);
 
-            if (id) {
-                // 更新既有網站
-                const index = appState.sites.findIndex(s => s.id === id);
-                if (index !== -1) {
-                    appState.sites[index] = {
-                        ...appState.sites[index],
+                if (id) {
+                    const index = appState.sites.findIndex(s => s.id === id);
+                    if (index !== -1) {
+                        appState.sites[index] = {
+                            ...appState.sites[index],
+                            title, url, category, emoji, gradient, image, description, tags
+                        };
+                        showToast(`已更新網站「${title}」`);
+                    }
+                } else {
+                    const newSite = {
+                        id: "site-" + Date.now(),
                         title, url, category, emoji, gradient, image, description, tags
                     };
-                    showToast(`已更新「${title}」`);
+                    appState.sites.unshift(newSite);
+                    showToast(`已新增網站「${title}」`);
                 }
-            } else {
-                // 新增網站
-                const newSite = {
-                    id: "site-" + Date.now(),
-                    title, url, category, emoji, gradient, image, description, tags
-                };
-                appState.sites.unshift(newSite);
-                showToast(`已成功新增「${title}」`);
-            }
 
-            saveDataToStorage();
-            closeSiteModal();
-            renderAll();
+                saveDataToStorage();
+                closeSiteModal();
+                renderAll();
+            } catch (err) {
+                console.error("儲存網站失敗:", err);
+                showToast("儲存網站時發生錯誤", "error");
+            }
         }
 
-        // 刪除確認
         function confirmDeleteSite(id, title) {
             openConfirmModal(
                 "刪除網站卡片",
-                `確定要從導航首頁移除「${title}」嗎？`,
+                `確定要從專區移除「${title}」嗎？`,
                 () => {
                     appState.sites = appState.sites.filter(s => s.id !== id);
                     saveDataToStorage();
@@ -1248,27 +1382,30 @@
             );
         }
 
-        // 重設為範例資料
         function resetToDefaultData() {
             openConfirmModal(
-                "重設本機暫存資料",
-                "這將會清除您瀏覽器中尚未同步的本機草稿，並重新讀取目前網頁已發布的內容。確定要繼續嗎？",
+                "重設本機資料",
+                "這將會清除本機儲存的專區簡介與網站卡片修改，並還原為內嵌預設內容。確定要繼續嗎？",
                 () => {
-                    localStorage.removeItem(STORAGE_KEY_PROFILE);
-                    localStorage.removeItem(STORAGE_KEY_SITES);
+                    try {
+                        localStorage.removeItem(STORAGE_KEY_PROFILE);
+                        localStorage.removeItem(STORAGE_KEY_SITES);
+                    } catch (e) {
+                        console.warn(e);
+                    }
                     appState.profile = { ...DEFAULT_PROFILE };
                     appState.sites = [...DEFAULT_SITES];
                     appState.activeCategory = "全部";
                     appState.hasUnsavedChanges = false;
                     updateUnsavedIndicator();
                     renderAll();
-                    showToast("已還原為目前網頁發布內容");
+                    showToast("已重設為預設資料");
                 }
             );
         }
 
         // ==========================================
-        // GitHub REST API 同步設定與一鍵發布功能
+        // GitHub REST API 同步設定與一鍵發布
         // ==========================================
         function openGithubModal() {
             document.getElementById("ghToken").value = appState.github.token || "";
@@ -1314,37 +1451,48 @@
 
         function saveGithubConfig(event) {
             event.preventDefault();
-            appState.github = {
-                ...appState.github,
-                token: document.getElementById("ghToken").value.trim(),
-                owner: document.getElementById("ghOwner").value.trim(),
-                repo: document.getElementById("ghRepo").value.trim(),
-                branch: document.getElementById("ghBranch").value.trim() || "main",
-                path: document.getElementById("ghPath").value.trim() || "index.html"
-            };
-            localStorage.setItem(STORAGE_KEY_GITHUB, JSON.stringify(appState.github));
-            updateAdminUIState();
-            renderAll();
-            closeGithubModal();
-            showToast("GitHub 同步設定已儲存！管理者編輯工具已解鎖");
+            try {
+                appState.github = {
+                    ...appState.github,
+                    token: document.getElementById("ghToken").value.trim(),
+                    owner: document.getElementById("ghOwner").value.trim(),
+                    repo: document.getElementById("ghRepo").value.trim(),
+                    branch: document.getElementById("ghBranch").value.trim() || "main",
+                    path: document.getElementById("ghPath").value.trim() || "index.html"
+                };
+                localStorage.setItem(STORAGE_KEY_GITHUB, JSON.stringify(appState.github));
+                saveDataToStorage(false);
+                updateAdminUIState();
+                renderAll();
+                closeGithubModal();
+                showToast("GitHub 同步設定已儲存，管理者編輯工具已啟用");
+            } catch (err) {
+                console.error("儲存 GitHub 設定失敗:", err);
+                showToast("儲存設定失敗", "error");
+            }
         }
 
         function logoutGithubAdmin() {
             openConfirmModal(
-                "登出管理者模式",
-                "這將會從此瀏覽器清除您的 GitHub Token 設定，畫面將恢復為一般訪客檢視模式。確定要登出嗎？",
+                "清除 GitHub Token",
+                "這會移除此瀏覽器儲存的 Token 與管理者連線狀態，一般訪客檢視模式將恢復。確定要繼續嗎？",
                 () => {
-                    localStorage.removeItem(STORAGE_KEY_GITHUB);
+                    try {
+                        localStorage.removeItem(STORAGE_KEY_GITHUB);
+                    } catch (e) {
+                        console.warn(e);
+                    }
                     appState.github = { token: "", owner: "", repo: "", branch: "main", path: "index.html", lastSha: "" };
+                    appState.isManageMode = false;
+                    appState.hasUnsavedChanges = false;
                     updateAdminUIState();
                     renderAll();
                     closeGithubModal();
-                    showToast("已登出管理者模式");
+                    showToast("已清除 GitHub Token");
                 }
             );
         }
 
-        // 測試 GitHub 連線並取得線上檔案 SHA
         async function testGithubConnection() {
             const token = document.getElementById("ghToken").value.trim();
             const owner = document.getElementById("ghOwner").value.trim();
@@ -1356,13 +1504,13 @@
 
             if (!token || !owner || !repo) {
                 resultBox.className = "p-3 rounded-xl text-xs font-medium border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400";
-                resultBox.textContent = "請先填寫 GitHub Token、帳號名稱與 Repository 名稱！";
+                resultBox.textContent = "請先填寫 Personal Access Token、Owner 與 Repo 名稱！";
                 resultBox.classList.remove("hidden");
                 return;
             }
 
             btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>正在連線至 GitHub API...</span>`;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>正在驗證 GitHub 連線...</span>`;
             lucide.createIcons();
 
             try {
@@ -1379,36 +1527,41 @@
                     const data = await response.json();
                     appState.github.lastSha = data.sha;
                     resultBox.className = "p-3 rounded-xl text-xs font-medium border bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300";
-                    resultBox.innerHTML = `✅ 連線成功！已找到遠端檔案 <strong>${escapeHtml(path)}</strong> (SHA: <code class="font-mono">${data.sha.slice(0, 7)}</code>)，可隨時一鍵同步發布！`;
+                    resultBox.innerHTML = `✅ 連線驗證成功！已對應遠端檔案 <strong>${escapeHtml(path)}</strong> (SHA: <code class="font-mono">${data.sha.slice(0, 7)}</code>)。`;
                 } else if (response.status === 404) {
                     appState.github.lastSha = "";
                     resultBox.className = "p-3 rounded-xl text-xs font-medium border bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300";
-                    resultBox.innerHTML = `⚠️ 倉庫連線成功，但路徑 <strong>${escapeHtml(path)}</strong> 尚未建立。點擊「同步更新至 GitHub」時將會自動為您建立此新檔案！`;
+                    resultBox.innerHTML = `⚠️ 倉庫連線成功，但路徑 <strong>${escapeHtml(path)}</strong> 尚不存在；執行同步時將自動建立。`;
                 } else {
                     const errData = await response.json().catch(() => ({}));
-                    throw new Error(errData.message || `HTTP 錯誤碼 ${response.status}`);
+                    throw new Error(errData.message || `HTTP 狀態碼 ${response.status}`);
                 }
             } catch (err) {
                 resultBox.className = "p-3 rounded-xl text-xs font-medium border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400";
-                resultBox.textContent = `❌ 連線失敗：${err.message}（請確認 Token 是否有效且勾選 repo 權限）`;
+                resultBox.textContent = `❌ 驗證失敗：${err.message}（請確認 Token 是否有效且已勾選 repo 權限）`;
             } finally {
                 resultBox.classList.remove("hidden");
                 btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="wifi" class="w-4 h-4 text-indigo-500"></i><span>測試連線並取得線上版本狀態</span>`;
+                btn.innerHTML = `<i data-lucide="wifi" class="w-4 h-4 text-indigo-500"></i><span>驗證 GitHub 連線</span>`;
                 lucide.createIcons();
             }
         }
 
-        // 產生乾淨、無敏感 Token 的完整單一 HTML 原始碼字串
+        // 組裝不包含敏感 Token 的獨立完整 HTML 字串 (內嵌最新 DEFAULT_PROFILE 與 DEFAULT_SITES)
         function buildCleanStandaloneHTML() {
             const docClone = document.documentElement.cloneNode(true);
 
-            // 1. 確保所有管理者工具與彈窗在公開版預設為隱藏狀態
             const adminGroup = docClone.querySelector("#adminControlsGroup");
-            if (adminGroup) { adminGroup.classList.add("hidden"); adminGroup.classList.remove("flex"); }
+            if (adminGroup) {
+                adminGroup.classList.add("hidden");
+                adminGroup.classList.remove("flex");
+            }
 
             const editProfileBtn = docClone.querySelector("#editProfileBtn");
-            if (editProfileBtn) { editProfileBtn.classList.add("hidden"); editProfileBtn.classList.remove("flex"); }
+            if (editProfileBtn) {
+                editProfileBtn.classList.add("hidden");
+                editProfileBtn.classList.remove("inline-flex");
+            }
 
             const manageBanner = docClone.querySelector("#manageBanner");
             if (manageBanner) manageBanner.classList.add("hidden");
@@ -1426,30 +1579,30 @@
 
             ["#siteModal", "#profileModal", "#confirmModal", "#githubModal"].forEach(selector => {
                 const modal = docClone.querySelector(selector);
-                if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+                if (modal) {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }
             });
 
             const toastContainer = docClone.querySelector("#toastContainer");
             if (toastContainer) toastContainer.innerHTML = "";
 
-            // 2. 清空設定表單中任何可能殘留的 value 屬性 (雙重防護，確保絕不外洩 Token)
             const ghTokenInput = docClone.querySelector("#ghToken");
             if (ghTokenInput) ghTokenInput.removeAttribute("value");
 
-            // 3. 更新網頁標題
             const pageTitle = docClone.querySelector("title");
             if (pageTitle) {
-                pageTitle.textContent = `${appState.profile.name} | 數位學習資源導航`;
+                pageTitle.textContent = `${appState.profile.name || "Alibuda School學習專區"} | 數位學習資源導航`;
             }
 
-            // 4. 序列化最新的專區簡介與網站卡片陣列 (含 Base64 壓縮圖片) 寫入公開資料區塊
             const dataScript = docClone.querySelector("#portfolio-data-script");
             if (dataScript) {
                 dataScript.textContent = `
-        // 已發布的專區資料 (由 GitHub 雲端同步更新)
+        // 已更新的專區簡介資料
         const DEFAULT_PROFILE = ${JSON.stringify(appState.profile, null, 8)};
 
-        // 已發布的學習網站清單 (由 GitHub 雲端同步更新)
+        // 已更新的學習網站清單
         const DEFAULT_SITES = ${JSON.stringify(appState.sites, null, 8)};
                 `;
             }
@@ -1457,7 +1610,6 @@
             return "<!DOCTYPE html>\n" + docClone.outerHTML;
         }
 
-        // UTF-8 安全轉 Base64 輔助函式 (供 GitHub API PUT 使用)
         function utf8ToBase64(str) {
             const bytes = new TextEncoder().encode(str);
             let binary = "";
@@ -1468,11 +1620,10 @@
             return btoa(binary);
         }
 
-        // 一鍵發布：透過 GitHub REST API 自動更新遠端 index.html
         async function syncToGitHub() {
             if (!isAdminAuthenticated()) {
                 openGithubModal();
-                showToast("請先完成 GitHub 同步設定", "error");
+                showToast("請先設定 GitHub Token 與倉庫資訊", "error");
                 return;
             }
 
@@ -1481,13 +1632,12 @@
             const originalHtml = pushBtn.innerHTML;
 
             pushBtn.disabled = true;
-            pushBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>正在同步發布...</span>`;
+            pushBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>同步中...</span>`;
             lucide.createIcons();
 
             try {
                 const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
 
-                // 步驟 1：先取得遠端檔案最新的 SHA (避免版本衝突)
                 let currentSha = "";
                 const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
                     headers: {
@@ -1502,14 +1652,12 @@
                     currentSha = getData.sha;
                 } else if (getRes.status !== 404) {
                     const errJson = await getRes.json().catch(() => ({}));
-                    throw new Error(errJson.message || `無法讀取遠端檔案 (${getRes.status})`);
+                    throw new Error(errJson.message || `讀取遠端檔案失敗 (${getRes.status})`);
                 }
 
-                // 步驟 2：組裝最新完整 HTML 原始碼並編碼為 Base64
                 const cleanHtml = buildCleanStandaloneHTML();
                 const base64Content = utf8ToBase64(cleanHtml);
 
-                // 步驟 3：透過 PUT API 推送 commit 至 GitHub
                 const payload = {
                     message: `Update Alibuda School學習專區 (${new Date().toLocaleString("zh-TW", { hour12: false })})`,
                     content: base64Content,
@@ -1532,7 +1680,7 @@
 
                 if (!putRes.ok) {
                     const errJson = await putRes.json().catch(() => ({}));
-                    throw new Error(errJson.message || `發布失敗 (${putRes.status})`);
+                    throw new Error(errJson.message || `更新失敗 (${putRes.status})`);
                 }
 
                 const putData = await putRes.json();
@@ -1541,18 +1689,17 @@
                 localStorage.setItem(STORAGE_KEY_GITHUB, JSON.stringify(appState.github));
                 updateUnsavedIndicator();
 
-                // 推算 GitHub Pages 公開網址
                 const pagesUrl = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
                     ? `https://${owner}.github.io/`
                     : `https://${owner}.github.io/${repo}/`;
 
                 showRichToast(
-                    "🎉 已成功同步發布至 GitHub！約 30 秒後全球裝置即可看到最新內容。",
+                    "已同步更新至 GitHub！GitHub Pages 約 30 秒後完成發布。",
                     pagesUrl,
-                    "開啟公開網站檢視"
+                    "開啟網站網址"
                 );
             } catch (err) {
-                console.error("GitHub 同步發布失敗:", err);
+                console.error("同步更新至 GitHub 失敗:", err);
                 showToast(`同步失敗：${err.message}`, "error");
             } finally {
                 pushBtn.disabled = false;
@@ -1561,28 +1708,29 @@
             }
         }
 
-        function closeProfileModal() {
-            const modal = document.getElementById("profileModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
+        function exportStandaloneHTML() {
+            try {
+                const finalHtml = buildCleanStandaloneHTML();
+                const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+                const downloadUrl = URL.createObjectURL(blob);
 
-        function saveProfile(event) {
-            event.preventDefault();
-            appState.profile = {
-                name: document.getElementById("editProfileName").value.trim(),
-                badge: document.getElementById("editProfileBadge").value.trim(),
-                avatar: document.getElementById("editProfileAvatar").value.trim(),
-                bio: document.getElementById("editProfileBio").value.trim()
-            };
-            saveDataToStorage();
-            closeProfileModal();
-            renderProfile();
-            showToast("個人簡介已更新");
+                const a = document.createElement("a");
+                a.href = downloadUrl;
+                a.download = "index.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(downloadUrl);
+
+                showToast("已匯出包含最新資料的 index.html");
+            } catch (err) {
+                console.error("匯出 HTML 失敗:", err);
+                showToast("匯出 HTML 時發生錯誤", "error");
+            }
         }
 
         // ==========================================
-        // 自訂確認視窗與 Toast 通知
+        // 自訂確認視窗與 Toast 通知工具
         // ==========================================
         let pendingConfirmCallback = null;
 
@@ -1635,7 +1783,6 @@
             }, 3500);
         }
 
-        // 帶有可點擊連結的成功提示框 (用於 GitHub 發布成功後顯示公開網址)
         function showRichToast(message, linkUrl, linkText) {
             const container = document.getElementById("toastContainer");
             const toast = document.createElement("div");
@@ -1650,7 +1797,7 @@
                         <span>${escapeHtml(linkText)}</span>
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
-                    <button onclick="this.closest('.pointer-events-auto').remove()" class="text-xs opacity-60 hover:opacity-100">關閉</button>
+                    <button type="button" onclick="this.closest('.pointer-events-auto').remove()" class="text-xs opacity-60 hover:opacity-100">關閉</button>
                 </div>
             `;
             container.appendChild(toast);
@@ -1666,31 +1813,6 @@
             }, 8000);
         }
 
-        // ==========================================
-        // 一鍵匯出為包含最新資料的獨立 HTML 檔案 (備用下載)
-        // ==========================================
-        function exportStandaloneHTML() {
-            try {
-                const finalHtml = buildCleanStandaloneHTML();
-                const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-                const downloadUrl = URL.createObjectURL(blob);
-
-                const a = document.createElement("a");
-                a.href = downloadUrl;
-                a.download = "index.html";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(downloadUrl);
-
-                showToast("已匯出乾淨的 index.html 備份檔！");
-            } catch (err) {
-                console.error("匯出失敗:", err);
-                showToast("匯出檔案時發生錯誤", "error");
-            }
-        }
-
-        // XSS 防護輔助函式
         function escapeHtml(str) {
             if (typeof str !== "string") return "";
             return str
