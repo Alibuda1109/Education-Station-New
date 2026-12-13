@@ -209,7 +209,7 @@
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-slate-500 dark:text-slate-400">
                             <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-3.5 h-3.5 text-indigo-500"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
-                                <span>已收錄 <strong id="totalCount" class="text-slate-800 dark:text-slate-200">4</strong> 個網站</span>
+                                <span>已收錄 <strong id="totalCount" class="text-slate-800 dark:text-slate-200">5</strong> 個網站</span>
                             </div>
                             <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-kanban" aria-hidden="true" class="lucide lucide-folder-kanban w-3.5 h-3.5 text-emerald-500"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2"></path><path d="M8 10v4"></path><path d="M12 10v2"></path><path d="M16 10v6"></path></svg>
@@ -227,12 +227,12 @@
             <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
                     <button type="button" onclick="selectCategory('全部')" class="shrink-0 px-4 py-2 rounded-2xl text-sm font-medium transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/25">
                         <span>全部</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full bg-white/20 text-white">4</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-full bg-white/20 text-white">5</span>
                     </button>
                 
                     <button type="button" onclick="selectCategory('互動練習')" class="shrink-0 px-4 py-2 rounded-2xl text-sm font-medium transition-all flex items-center gap-2 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800/80">
                         <span>互動練習</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">1</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2</span>
                     </button>
                 
                     <button type="button" onclick="selectCategory('國中段考')" class="shrink-0 px-4 py-2 rounded-2xl text-sm font-medium transition-all flex items-center gap-2 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800/80">
@@ -264,6 +264,58 @@
         <!-- 3. 響應式網站作品集卡片網格 -->
         <section>
             <div id="sitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article onclick="openExternalSite('https://alibuda1109.github.io/-stock-investing-and-financial-planning-simulation-new/')" class="project-card group cursor-pointer flex flex-col justify-between rounded-3xl overflow-hidden glass-panel bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-lg shadow-slate-200/40 dark:shadow-none hover:shadow-xl hover:shadow-indigo-500/10 relative">
+
+                        
+
+                        <div>
+                            <div class="h-44 w-full relative overflow-hidden bg-slate-200 dark:bg-slate-800">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNSLWbcVVIR3_uBQaPOpS5vVtRL69s2qf_w3OKQUQGJw&amp;s=10" alt="投資理財模擬遊戲" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <div class="hidden w-full h-full bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 items-center justify-center text-5xl">📚</div>
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-xs font-semibold bg-slate-900/65 text-white backdrop-blur-md border border-white/15">
+                                    互動練習
+                                </span>
+                            </div>
+
+                            <div class="p-5 sm:p-6 pb-3">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                                        投資理財模擬遊戲
+                                    </h3>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-5 h-5 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+                                    股票買賣新手都來ㄅㄚ~
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 sm:px-6 pb-5 pt-2 flex flex-col gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+                        經濟
+                    </span>
+                
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+                        股票
+                    </span>
+                
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+                        模擬
+                    </span>
+                
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                                <span class="text-xs text-slate-400 truncate max-w-[60%]">alibuda1109.github.io/-stock-investing-and-financial-planning-simulation-new/</span>
+                                <span class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:underline">
+                                    <span>進入網站</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                
                     <article onclick="openExternalSite('https://alibuda1109.github.io/Periodic-Table/')" class="project-card group cursor-pointer flex flex-col justify-between rounded-3xl overflow-hidden glass-panel bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-lg shadow-slate-200/40 dark:shadow-none hover:shadow-xl hover:shadow-indigo-500/10 relative">
 
                         
@@ -576,13 +628,13 @@
                 <button type="button" onclick="selectGradient('from-emerald-500 via-lime-500 to-yellow-500')" data-gradient="from-emerald-500 via-lime-500 to-yellow-500" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-emerald-500 via-lime-500 to-yellow-500 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
                 </button>
             
-                <button type="button" onclick="selectGradient('from-slate-700 via-slate-800 to-zinc-900')" data-gradient="from-slate-700 via-slate-800 to-zinc-900" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-slate-700 via-slate-800 to-zinc-900 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900 scale-105">
+                <button type="button" onclick="selectGradient('from-slate-700 via-slate-800 to-zinc-900')" data-gradient="from-slate-700 via-slate-800 to-zinc-900" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-slate-700 via-slate-800 to-zinc-900 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
                 </button>
             
                 <button type="button" onclick="selectGradient('from-amber-500 via-red-500 to-purple-600')" data-gradient="from-amber-500 via-red-500 to-purple-600" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-amber-500 via-red-500 to-purple-600 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
                 </button>
             
-                <button type="button" onclick="selectGradient('from-violet-600 via-indigo-600 to-blue-600')" data-gradient="from-violet-600 via-indigo-600 to-blue-600" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
+                <button type="button" onclick="selectGradient('from-violet-600 via-indigo-600 to-blue-600')" data-gradient="from-violet-600 via-indigo-600 to-blue-600" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900 scale-105">
                 </button>
             
                 <button type="button" onclick="selectGradient('from-teal-400 via-cyan-500 to-blue-500')" data-gradient="from-teal-400 via-cyan-500 to-blue-500" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
@@ -594,7 +646,7 @@
                 <button type="button" onclick="selectGradient('from-green-500 via-emerald-600 to-teal-700')" data-gradient="from-green-500 via-emerald-600 to-teal-700" class="gradient-option h-8 rounded-xl bg-gradient-to-br from-green-500 via-emerald-600 to-teal-700 border-2 border-transparent hover:scale-105 transition-transform focus:outline-none">
                 </button>
             </div>
-                    <input type="hidden" id="siteGradient" value="from-slate-700 via-slate-800 to-zinc-900">
+                    <input type="hidden" id="siteGradient" value="from-violet-600 via-indigo-600 to-blue-600">
                 </div>
 
                 <!-- 封面圖片上傳與網址設定 -->
@@ -611,7 +663,7 @@
 
                     <!-- 圖片即時預覽區 -->
                     <div id="siteImagePreviewBox" class="relative w-full h-36 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-900">
-                        <img id="siteImagePreview" src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Periodic_table_zh-tw.svg?utm_source=zh.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original" alt="封面預覽" class="w-full h-full object-cover">
+                        <img id="siteImagePreview" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNSLWbcVVIR3_uBQaPOpS5vVtRL69s2qf_w3OKQUQGJw&amp;s=10" alt="封面預覽" class="w-full h-full object-cover">
                         <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[11px] bg-slate-900/75 text-white backdrop-blur-sm">封面預覽</span>
                     </div>
 
@@ -837,6 +889,21 @@
 
         // 已更新的學習網站清單
         const DEFAULT_SITES = [
+        {
+                "id": "site-1797158372580",
+                "title": "投資理財模擬遊戲",
+                "url": "https://alibuda1109.github.io/-stock-investing-and-financial-planning-simulation-new/",
+                "category": "互動練習",
+                "emoji": "📚",
+                "gradient": "from-violet-600 via-indigo-600 to-blue-600",
+                "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNSLWbcVVIR3_uBQaPOpS5vVtRL69s2qf_w3OKQUQGJw&s=10",
+                "description": "股票買賣新手都來ㄅㄚ~",
+                "tags": [
+                        "經濟",
+                        "股票",
+                        "模擬"
+                ]
+        },
         {
                 "id": "site-1797158221884",
                 "title": "元素週期表",
